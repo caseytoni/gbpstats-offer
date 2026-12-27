@@ -23,6 +23,7 @@ p{margin:0 0 1em}a{color:inherit}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>(function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"187307744",enableAutoSpaTracking:true};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");</script>
 </head>
 <body>
 
@@ -231,7 +232,7 @@ p{margin:0 0 1em}a{color:inherit}
 <script>
 {
 // Paste the n8n webhook URL here when this page goes live (Vercel). Leave empty until then.
-const WEBHOOK_URL = "";
+const WEBHOOK_URL = "https://blueshirt.app.n8n.cloud/webhook/gbpstats-cleanup-lead";
 // Paste the Stripe $1 payment link here. Leave empty until then.
 const STRIPE_LINK = "";
 
@@ -253,7 +254,7 @@ form.addEventListener('submit',async e=>{
  try{
   const r=await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,...utm,source:'gbpstats-ad-lp',page:location.href,submitted_at:new Date().toISOString()})});
   if(!r.ok)throw 0;
-  form.reset();form.style.display='none';$('done').style.display='block';
+  form.reset();form.style.display='none';$('done').style.display='block';if(window.uetq){uetq.push('event','lead_submit',{});}
   if(STRIPE_LINK.startsWith('https://')){const a=$('pay');a.href=STRIPE_LINK;a.style.display='flex';$('donetxt').textContent='One last step: pay $1 to lock in your 7-day cleanup. We\'ll reach out within one business day to pick the location and get listing access.'}
  }catch(x){err('Something went wrong sending your info. Please email dave@gbpstats.com.');go.disabled=false;go.textContent='Start My 7-Day Cleanup'}
 });
