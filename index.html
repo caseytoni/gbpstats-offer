@@ -26,6 +26,20 @@ p{margin:0 0 1em}a{color:inherit}
 <script>(function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"187307744",enableAutoSpaTracking:true};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-40BGY96GH3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-40BGY96GH3');</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '909537338568700');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=909537338568700&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -256,7 +270,7 @@ form.addEventListener('submit',async e=>{
  try{
   const r=await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,...utm,source:'gbpstats-ad-lp',page:location.href,submitted_at:new Date().toISOString()})});
   if(!r.ok)throw 0;
-  form.reset();form.style.display='none';$('done').style.display='block';if(window.uetq){uetq.push('event','lead_submit',{});}if(window.gtag){gtag('event','generate_lead',{method:'gbpstats-ad-lp'});}
+  form.reset();form.style.display='none';$('done').style.display='block';if(window.uetq){uetq.push('event','lead_submit',{});}if(window.gtag){gtag('event','generate_lead',{method:'gbpstats-ad-lp'});}if(window.fbq){fbq('track','Lead');}
   if(STRIPE_LINK.startsWith('https://')){const a=$('pay');a.href=STRIPE_LINK;a.style.display='flex';$('donetxt').textContent='One last step: pay $1 to lock in your 7-day cleanup. We\'ll reach out within one business day to pick the location and get listing access.'}
  }catch(x){err('Something went wrong sending your info. Please email dave@gbpstats.com.');go.disabled=false;go.textContent='Start My 7-Day Cleanup'}
 });
@@ -278,7 +292,7 @@ form.addEventListener('submit',async e=>{
   const say=t=>{m.textContent=t;m.className='on'};
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say('Please enter a valid work email.');return}
   if(!WEBHOOK_URL){say('This form is not connected yet. Please email dave@gbpstats.com.');return}
-  try{const r=await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,...utm,source:'gbpstats-ad-lp-exit-audit',page:location.href,submitted_at:new Date().toISOString()})});if(!r.ok)throw 0;e.target.innerHTML='<p style="font-weight:700;color:var(--ink)">Got it. Your audit is on the way.</p>'}
+  try{const r=await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,...utm,source:'gbpstats-ad-lp-exit-audit',page:location.href,submitted_at:new Date().toISOString()})});if(!r.ok)throw 0;if(window.fbq){fbq('track','Lead');}e.target.innerHTML='<p style="font-weight:700;color:var(--ink)">Got it. Your audit is on the way.</p>'}
   catch(x){say('Something went wrong. Please email dave@gbpstats.com.')}
  });
 }
